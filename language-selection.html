@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuk.uz | Til tanlash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #e9ecef;
+            --gray-800: #212529;
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .language-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .language-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 40px 30px 30px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .back-btn {
+            position: absolute;
+            left: 30px;
+            top: 40px;
+            background: rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-3px);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .language-content {
+            padding: 40px 30px;
+        }
+        
+        .language-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .language-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+            text-align: center;
+            line-height: 1.5;
+        }
+        
+        .language-selection {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .language-option {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            border: 2px solid var(--gray-100);
+            border-radius: 16px;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .language-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .language-option.active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .language-flag {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            overflow: hidden;
+        }
+        
+        .uz-flag {
+            background: linear-gradient(135deg, #1eb53a 0%, #0099b5 33%, #ce1126 66%, #00af66 100%);
+            color: white;
+        }
+        
+        .ru-flag {
+            background: linear-gradient(135deg, #fff 0%, #0039a6 33%, #d52b1e 66%);
+            color: #0039a6;
+        }
+        
+        .language-info {
+            flex: 1;
+        }
+        
+        .language-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 5px;
+        }
+        
+        .language-native {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .language-check {
+            color: var(--primary);
+            font-size: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .language-option.active .language-check {
+            opacity: 1;
+        }
+        
+        .continue-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .continue-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .skip-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .skip-link a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        .skip-link a:hover {
+            color: var(--primary);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 480px) {
+            .language-container {
+                border-radius: 16px;
+            }
+            
+            .language-header {
+                padding: 30px 20px 20px;
+            }
+            
+            .back-btn {
+                left: 20px;
+                top: 30px;
+            }
+            
+            .language-content {
+                padding: 30px 20px;
+            }
+            
+            .language-option {
+                padding: 15px;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-container">
+        <div class="language-header">
+            <div class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-truck-loading"></i>
+                </div>
+                <div class="logo-text">Yuk.uz</div>
+            </div>
+        </div>
+        
+        <div class="language-content">
+            <h1 class="language-title">Tilni tanlang</h1>
+            <p class="language-subtitle">
+                Qaysi tilda foydalanmoqchisiz?<br>
+                Keyinchalik sozlamalardan o'zgartirishingiz mumkin.
+            </p>
+            
+            <div class="language-selection">
+                <div class="language-option active" onclick="selectLanguage('uz')">
+                    <div class="language-flag uz-flag">
+                        UZ
+                    </div>
+                    <div class="language-info">
+                        <div class="language-name">O'zbekcha</div>
+                        <div class="language-native">Lotin yozuvi</div>
+                    </div>
+                    <div class="language-check">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                
+                <div class="language-option" onclick="selectLanguage('ru')">
+                    <div class="language-flag ru-flag">
+                        RU
+                    </div>
+                    <div class="language-info">
+                        <div class="language-name">Русский</div>
+                        <div class="language-native">Русский язык</div>
+                    </div>
+                    <div class="language-check">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                
+                <div class="language-option" onclick="selectLanguage('en')">
+                    <div class="language-flag" style="background: linear-gradient(135deg, #012169 0%, #c8102e 50%, #fff 50%); color: white;">
+                        EN
+                    </div>
+                    <div class="language-info">
+                        <div class="language-name">English</div>
+                        <div class="language-native">English language</div>
+                    </div>
+                    <div class="language-check">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="continueBtn" class="continue-btn" onclick="continueToAuth()">
+                <i class="fas fa-arrow-right"></i> Davom etish
+            </button>
+            
+            <div class="skip-link">
+                <a href="#" onclick="skipToAuth()">Hozircha o'tkazib yuborish</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedLanguage = 'uz'; // Default til
+        
+        function selectLanguage(lang) {
+            selectedLanguage = lang;
+            
+            // Remove active class from all options
+            document.querySelectorAll('.language-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            // Add active class to selected option
+            event.currentTarget.classList.add('active');
+            
+            // Store language in localStorage
+            localStorage.setItem('appLanguage', lang);
+            
+            // Change UI language immediately (demo)
+            updateUILanguage(lang);
+        }
+        
+        function updateUILanguage(lang) {
+            const translations = {
+                uz: {
+                    title: 'Tilni tanlang',
+                    subtitle: 'Qaysi tilda foydalanmoqchisiz?<br>Keyinchalik sozlamalardan o\'zgartirishingiz mumkin.',
+                    uzName: 'O\'zbekcha',
+                    uzNative: 'Lotin yozuvi',
+                    ruName: 'Русский',
+                    ruNative: 'Русский язык',
+                    enName: 'English',
+                    enNative: 'English language',
+                    continue: 'Davom etish',
+                    skip: 'Hozircha o\'tkazib yuborish',
+                    back: 'Orqaga'
+                },
+                ru: {
+                    title: 'Выберите язык',
+                    subtitle: 'На каком языке вы хотите использовать?<br>Позже вы можете изменить в настройках.',
+                    uzName: 'Узбекский',
+                    uzNative: 'Латинская графика',
+                    ruName: 'Русский',
+                    ruNative: 'Русский язык',
+                    enName: 'Английский',
+                    enNative: 'Английский язык',
+                    continue: 'Продолжить',
+                    skip: 'Пропустить сейчас',
+                    back: 'Назад'
+                },
+                en: {
+                    title: 'Select Language',
+                    subtitle: 'In which language do you want to use?<br>You can change it later in settings.',
+                    uzName: 'Uzbek',
+                    uzNative: 'Latin script',
+                    ruName: 'Russian',
+                    ruNative: 'Russian language',
+                    enName: 'English',
+                    enNative: 'English language',
+                    continue: 'Continue',
+                    skip: 'Skip for now',
+                    back: 'Back'
+                }
+            };
+            
+            const t = translations[lang];
+            
+            document.querySelector('.language-title').textContent = t.title;
+            document.querySelector('.language-subtitle').innerHTML = t.subtitle;
+            document.querySelectorAll('.language-option')[0].querySelector('.language-name').textContent = t.uzName;
+            document.querySelectorAll('.language-option')[0].querySelector('.language-native').textContent = t.uzNative;
+            document.querySelectorAll('.language-option')[1].querySelector('.language-name').textContent = t.ruName;
+            document.querySelectorAll('.language-option')[1].querySelector('.language-native').textContent = t.ruNative;
+            document.querySelectorAll('.language-option')[2].querySelector('.language-name').textContent = t.enName;
+            document.querySelectorAll('.language-option')[2].querySelector('.language-native').textContent = t.enNative;
+            document.querySelector('.continue-btn').innerHTML = `<i class="fas fa-arrow-right"></i> ${t.continue}`;
+            document.querySelector('.skip-link a').textContent = t.skip;
+        }
+        
+        function continueToAuth() {
+            // Show loading
+            const btn = document.getElementById('continueBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yuklanmoqda...';
+            btn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Redirect to authentication
+                window.location.href = 'auth.html';
+            }, 500);
+        }
+        
+        function skipToAuth() {
+            // Use default language (uz)
+            localStorage.setItem('appLanguage', 'uz');
+            
+            // Show loading
+            document.getElementById('continueBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> O\'tish...';
+            document.getElementById('continueBtn').disabled = true;
+            
+            setTimeout(() => {
+                window.location.href = 'auth.html';
+            }, 300);
+        }
+        
+        function goBack() {
+            window.history.back();
+        }
+        
+        // Check saved language on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('appLanguage');
+            if (savedLang) {
+                selectLanguage(savedLang);
+            }
+            
+            // Get user role for context
+            const userRole = localStorage.getItem('userRole');
+            if (!userRole) {
+                window.location.href = 'welcome.html';
+            }
+        });
+    </script>
+</body>
+</html>

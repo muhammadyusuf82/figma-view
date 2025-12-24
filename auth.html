@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuk.uz | Kirish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #e9ecef;
+            --gray-800: #212529;
+            --gray-600: #666;
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --danger: #f72585;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .auth-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .auth-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 40px 30px 30px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .back-btn {
+            position: absolute;
+            left: 30px;
+            top: 40px;
+            background: rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-3px);
+        }
+        
+        .user-role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .auth-content {
+            padding: 40px 30px;
+        }
+        
+        .auth-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+        }
+        
+        .auth-subtitle {
+            font-size: 16px;
+            color: var(--gray-600);
+            margin-bottom: 30px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--gray-100);
+            padding-bottom: 0;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-600);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .auth-tab.active {
+            color: var(--primary);
+        }
+        
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .auth-form {
+            display: none;
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--gray-100);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .form-control.error {
+            border-color: var(--danger);
+        }
+        
+        .phone-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .country-code {
+            flex: 0 0 100px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px;
+            border: 2px solid var(--gray-100);
+            border-radius: 12px;
+            background: var(--gray-50);
+            font-weight: 600;
+        }
+        
+        .phone-number {
+            flex: 1;
+        }
+        
+        .error-message {
+            font-size: 14px;
+            color: var(--danger);
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-text {
+            font-size: 12px;
+            color: var(--gray-600);
+            margin-top: 5px;
+        }
+        
+        .auth-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .auth-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            color: var(--gray-600);
+            font-size: 14px;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gray-100);
+        }
+        
+        .divider span {
+            background: var(--white);
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .social-auth {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .social-btn {
+            padding: 15px;
+            border: 2px solid var(--gray-100);
+            border-radius: 12px;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--gray-800);
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .social-btn.telegram {
+            color: #0088cc;
+        }
+        
+        .social-btn.google {
+            color: #DB4437;
+        }
+        
+        .terms {
+            font-size: 12px;
+            color: var(--gray-600);
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .terms a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 480px) {
+            .auth-container {
+                border-radius: 16px;
+            }
+            
+            .auth-header {
+                padding: 30px 20px 20px;
+            }
+            
+            .back-btn {
+                left: 20px;
+                top: 30px;
+            }
+            
+            .auth-content {
+                padding: 30px 20px;
+            }
+            
+            .auth-tabs {
+                gap: 5px;
+            }
+            
+            .auth-tab {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            
+            <div class="user-role-badge" id="roleBadge">
+                <i class="fas fa-user"></i>
+                <span id="roleText">Yuk beruvchi</span>
+            </div>
+            
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-truck-loading"></i>
+                </div>
+                <div class="logo-text">Yuk.uz</div>
+            </div>
+        </div>
+        
+        <div class="auth-content">
+            <h1 class="auth-title" id="authTitle">Kirish</h1>
+            <p class="auth-subtitle" id="authSubtitle">
+                Akkauntingizga kirish uchun telefon raqamingizni kiriting
+            </p>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchTab('login')">Kirish</button>
+                <button class="auth-tab" onclick="switchTab('register')">Ro'yxatdan o'tish</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label class="form-label" for="loginPhone">Telefon raqami</label>
+                    <div class="phone-input">
+                        <div class="country-code">
+                            <i class="fas fa-flag"></i>
+                            +998
+                        </div>
+                        <input type="tel" class="form-control phone-number" id="loginPhone" 
+                               placeholder="90 123 45 67" pattern="[0-9]{9}" required>
+                    </div>
+                    <div class="error-message" id="loginPhoneError">
+                        Iltimos, to'g'ri telefon raqamini kiriting
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Parol</label>
+                    <input type="password" class="form-control" id="loginPassword" 
+                           placeholder="Parolingizni kiriting" required>
+                    <div class="form-text">
+                        <a href="#" onclick="showForgotPassword()">Parolni unutdingizmi?</a>
+                    </div>
+                </div>
+                
+                <button type="submit" class="auth-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Kirish
+                </button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label" for="registerPhone">Telefon raqami</label>
+                    <div class="phone-input">
+                        <div class="country-code">
+                            <i class="fas fa-flag"></i>
+                            +998
+                        </div>
+                        <input type="tel" class="form-control phone-number" id="registerPhone" 
+                               placeholder="90 123 45 67" pattern="[0-9]{9}" required>
+                    </div>
+                    <div class="error-message" id="registerPhoneError">
+                        Iltimos, to'g'ri telefon raqamini kiriting
+                    </div>
+                </div>
+                
+                <div class="form-group" id="driverLicenseGroup" style="display: none;">
+                    <label class="form-label" for="driverLicense">
+                        Haydovchilik guvohnomasi raqami
+                    </label>
+                    <input type="text" class="form-control" id="driverLicense" 
+                           placeholder="AA 1234567">
+                    <div class="form-text">
+                        Keyinchalik to'ldirishingiz mumkin
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerPassword">Parol</label>
+                    <input type="password" class="form-control" id="registerPassword" 
+                           placeholder="Kamida 6 ta belgi" minlength="6" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Parolni tasdiqlash</label>
+                    <input type="password" class="form-control" id="confirmPassword" 
+                           placeholder="Parolni qayta kiriting" required>
+                    <div class="error-message" id="passwordError">
+                        Parollar mos kelmayapti
+                    </div>
+                </div>
+                
+                <button type="submit" class="auth-btn" id="registerBtn">
+                    <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+                </button>
+            </form>
+            
+            <div class="divider">
+                <span>Yoki</span>
+            </div>
+            
+            <div class="social-auth">
+                <button class="social-btn telegram" onclick="authWithTelegram()">
+                    <i class="fab fa-telegram"></i>
+                </button>
+                <button class="social-btn google" onclick="authWithGoogle()">
+                    <i class="fab fa-google"></i>
+                </button>
+                <button class="social-btn" onclick="authWithFacebook()">
+                    <i class="fab fa-facebook"></i>
+                </button>
+            </div>
+            
+            <div class="terms">
+                Davom etish orqali siz <a href="#">Foydalanish shartlari</a> va 
+                <a href="#">Maxfiylik siyosati</a>ga rozilik bildirasiz
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userRole = '';
+        let currentTab = 'login';
+        
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update tabs
+            document.querySelectorAll('.auth-tab').forEach(t => {
+                t.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Update forms
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            if (tab === 'login') {
+                document.getElementById('loginForm').classList.add('active');
+                updateUITexts('login');
+            } else {
+                document.getElementById('registerForm').classList.add('active');
+                updateUITexts('register');
+            }
+        }
+        
+        function updateUITexts(context) {
+            const role = localStorage.getItem('userRole');
+            const lang = localStorage.getItem('appLanguage') || 'uz';
+            
+            const roleText = role === 'sender' ? 'Yuk beruvchi' : 'Haydovchi';
+            document.getElementById('roleText').textContent = roleText;
+            
+            const translations = {
+                uz: {
+                    login: {
+                        title: 'Kirish',
+                        subtitle: 'Akkauntingizga kirish uchun telefon raqamingizni kiriting',
+                        loginBtn: 'Kirish',
+                        registerBtn: 'Ro\'yxatdan o\'tish'
+                    },
+                    register: {
+                        title: 'Ro\'yxatdan o\'tish',
+                        subtitle: `Yangi ${roleText.toLowerCase()} sifatida ro'yxatdan o'tish`,
+                        loginBtn: 'Kirish',
+                        registerBtn: 'Ro\'yxatdan o\'tish'
+                    }
+                },
+                ru: {
+                    login: {
+                        title: 'Вход',
+                        subtitle: 'Введите свой номер телефона для входа в аккаунт',
+                        loginBtn: 'Войти',
+                        registerBtn: 'Регистрация'
+                    },
+                    register: {
+                        title: 'Регистрация',
+                        subtitle: `Регистрация в качестве нового ${role === 'sender' ? 'грузоотправителя' : 'водителя'}`,
+                        loginBtn: 'Войти',
+                        registerBtn: 'Зарегистрироваться'
+                    }
+                }
+            };
+            
+            const t = translations[lang] || translations.uz;
+            const text = t[context];
+            
+            document.getElementById('authTitle').textContent = text.title;
+            document.getElementById('authSubtitle').textContent = text.subtitle;
+            document.getElementById('loginBtn').innerHTML = `<i class="fas fa-sign-in-alt"></i> ${text.loginBtn}`;
+            document.getElementById('registerBtn').innerHTML = `<i class="fas fa-user-plus"></i> ${text.registerBtn}`;
+        }
+        
+        function showForgotPassword() {
+            alert('Parolni tiklash funksiyasi keyingi bosqichda qo\'shiladi');
+        }
+        
+        // Form validation
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation
+            if (!validatePhone(phone)) {
+                showError('loginPhoneError', 'Iltimos, to\'g\'ri telefon raqamini kiriting');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Parol kamida 6 ta belgidan iborat bo\'lishi kerak');
+                return;
+            }
+            
+            // Show loading
+            const btn = document.getElementById('loginBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Kirilmoqda...';
+            btn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Success - redirect to profile completion or dashboard
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userPhone', `+998${phone}`);
+                
+                window.location.href = 'profile-setup.html';
+            }, 1500);
+        });
+        
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const driverLicense = document.getElementById('driverLicense').value;
+            
+            // Validations
+            if (!validatePhone(phone)) {
+                showError('registerPhoneError', 'Iltimos, to\'g\'ri telefon raqamini kiriting');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Parol kamida 6 ta belgidan iborat bo\'lishi kerak');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showError('passwordError', 'Parollar mos kelmayapti');
+                return;
+            }
+            
+            if (userRole === 'driver' && !driverLicense) {
+                alert('Haydovchilar uchun guvohnoma raqami majburiy');
+                return;
+            }
+            
+            // Show loading
+            const btn = document.getElementById('registerBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Ro\'yxatdan o\'tilmoqda...';
+            btn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Success
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userPhone', `+998${phone}`);
+                localStorage.setItem('userRole', userRole);
+                
+                if (driverLicense) {
+                    localStorage.setItem('driverLicense', driverLicense);
+                }
+                
+                // Send SMS verification (simulated)
+                alert(`Tasdiqlash kodi +998${phone} raqamiga yuborildi`);
+                window.location.href = 'verify-sms.html';
+            }, 1500);
+        });
+        
+        function validatePhone(phone) {
+            const regex = /^[0-9]{9}$/;
+            return regex.test(phone);
+        }
+        
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+        
+        function authWithTelegram() {
+            alert('Telegram orqali kirish keyingi bosqichda qo\'shiladi');
+        }
+        
+        function authWithGoogle() {
+            alert('Google orqali kirish keyingi bosqichda qo\'shiladi');
+        }
+        
+        function authWithFacebook() {
+            alert('Facebook orqali kirish keyingi bosqichda qo\'shiladi');
+        }
+        
+        function goBack() {
+            window.location.href = 'language-selection.html';
+        }
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            userRole = localStorage.getItem('userRole');
+            if (!userRole) {
+                window.location.href = 'welcome.html';
+                return;
+            }
+            
+            // Update UI based on role
+            const roleText = userRole === 'sender' ? 'Yuk beruvchi' : 'Haydovchi';
+            document.getElementById('roleText').textContent = roleText;
+            
+            // Show/hide driver license field
+            if (userRole === 'driver') {
+                document.getElementById('driverLicenseGroup').style.display = 'block';
+            }
+            
+            updateUITexts('login');
+            
+            // Pre-fill phone from previous sessions (if any)
+            const savedPhone = localStorage.getItem('userPhone');
+            if (savedPhone && savedPhone.startsWith('+998')) {
+                const phoneNumber = savedPhone.substring(4);
+                document.getElementById('loginPhone').value = phoneNumber;
+            }
+        });
+    </script>
+</body>
+</html>

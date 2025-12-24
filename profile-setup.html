@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuk.uz | Profilni to'ldirish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #e9ecef;
+            --gray-800: #212529;
+            --gray-600: #666;
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --success: #4cc9f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .profile-container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 40px 30px 30px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--white);
+            width: 25%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .profile-content {
+            padding: 40px 30px;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 30px;
+            right: 30px;
+            height: 3px;
+            background: var(--gray-100);
+            z-index: 1;
+        }
+        
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 3px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 600;
+            color: var(--gray-600);
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-circle {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .step.completed .step-circle {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--white);
+        }
+        
+        .step.completed .step-circle::after {
+            content: '✓';
+        }
+        
+        .step-label {
+            font-size: 12px;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+        
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .step-form {
+            display: none;
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        .step-form.active {
+            display: block;
+        }
+        
+        .step-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+        }
+        
+        .step-description {
+            font-size: 16px;
+            color: var(--gray-600);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+        
+        .form-label .required {
+            color: var(--danger);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--gray-100);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .avatar-upload {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--gray-100);
+            margin: 0 auto 20px;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            font-size: 40px;
+            font-weight: 600;
+        }
+        
+        .avatar-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--gray-50);
+            border: 2px dashed var(--gray-300);
+            border-radius: 12px;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .avatar-upload-btn:hover {
+            background: var(--gray-100);
+            border-color: var(--primary);
+        }
+        
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .vehicle-option {
+            border: 2px solid var(--gray-100);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .vehicle-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .vehicle-option.active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .vehicle-icon {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .vehicle-name {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        
+        .step-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid var(--gray-100);
+        }
+        
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid transparent;
+        }
+        
+        .btn-secondary {
+            background: var(--gray-50);
+            color: var(--gray-800);
+            border-color: var(--gray-200);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gray-100);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .skip-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .skip-link a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .skip-link a:hover {
+            color: var(--primary);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-container {
+                border-radius: 16px;
+            }
+            
+            .profile-header {
+                padding: 30px 20px 20px;
+            }
+            
+            .profile-content {
+                padding: 30px 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .vehicle-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .step-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-truck-loading"></i>
+                </div>
+                <div class="logo-text">Yuk.uz</div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        
+        <div class="profile-content">
+            <div class="step-indicator">
+                <div class="step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Asosiy</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Kontakt</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Transport</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Tasdiqlash</div>
+                </div>
+            </div>
+            
+            <!-- Step 1: Basic Information -->
+            <div class="step-form active" id="step1">
+                <h2 class="step-title">Asosiy ma'lumotlar</h2>
+                <p class="step-description">
+                    Profilingizni to'ldirish uchun quyidagi maydonlarni to'ldiring.
+                    Bu ma'lumotlar siz bilan bog'lanish uchun ishlatiladi.
+                </p>
+                
+                <div class="avatar-upload">
+                    <div class="avatar-preview" id="avatarPreview">
+                        <div class="avatar-placeholder" id="avatarPlaceholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <img id="avatarImage" style="display: none;">
+                    </div>
+                    <label class="avatar-upload-btn">
+                        <i class="fas fa-camera"></i>
+                        Rasm yuklash
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                    </label>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            Ism <span class="required">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="firstName" 
+                               placeholder="Ismingiz" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            Familiya <span class="required">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="lastName" 
+                               placeholder="Familiyangiz" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        Tug'ilgan sana
+                    </label>
+                    <input type="date" class="form-control" id="birthDate">
+                </div>
+                
+                <div class="step-actions">
+                    <button class="btn btn-secondary" disabled>
+                        <i class="fas fa-arrow-left"></i> Orqaga
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        Keyingi <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Contact Information -->
+            <div class="step-form" id="step2">
+                <h2 class="step-title">Kontakt ma'lumotlari</h2>
+                <p class="step-description">
+                    Bog'lanish uchun kontakt ma'lumotlaringizni kiriting.
+                </p>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        Elektron pochta
+                    </label>
+                    <input type="email" class="form-control" id="email" 
+                           placeholder="email@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        Asosiy manzil <span class="required">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="address" 
+                           placeholder="Manzilingiz" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            Shahar <span class="required">*</span>
+                        </label>
+                        <select class="form-control" id="city" required>
+                            <option value="">Tanlang</option>
+                            <option value="toshkent">Toshkent</option>
+                            <option value="samarqand">Samarqand</option>
+                            <option value="buxoro">Buxoro</option>
+                            <option value="andijon">Andijon</option>
+                            <option value="fargona">Farg'ona</option>
+                            <option value="namangan">Namangan</option>
+                            <option value="qarshi">Qarshi</option>
+                            <option value="navoiy">Navoiy</option>
+                            <option value="jizzax">Jizzax</option>
+                            <option value="xorazm">Xorazm</option>
+                            <option value="nukus">Nukus</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            Hudud / Tuman
+                        </label>
+                        <select class="form-control" id="district">
+                            <option value="">Tanlang</option>
+                            <option value="yunusobod">Yunusobod</option>
+                            <option value="mirzo">Mirzo Ulug'bek</option>
+                            <option value="sergeli">Sergeli</option>
+                            <!-- Add more districts -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="step-actions">
+                    <button class="btn btn-secondary" onclick="prevStep()">
+                        <i class="fas fa-arrow-left"></i> Orqaga
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        Keyingi <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Transport Information (for drivers) -->
+            <div class="step-form" id="step3">
+                <h2 class="step-title">Transport ma'lumotlari</h2>
+                <p class="step-description" id="step3Description">
+                    Yuk tashish uchun transport ma'lumotlaringizni kiriting.
+                </p>
+                
+                <div id="senderFields">
+                    <div class="form-group">
+                        <label class="form-label">
+                            Kompaniya nomi (agar bor bo'lsa)
+                        </label>
+                        <input type="text" class="form-control" id="companyName" 
+                               placeholder="Kompaniya nomi">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            Faoliyat turi
+                        </label>
+                        <select class="form-control" id="businessType">
+                            <option value="">Tanlang</option>
+                            <option value="retail">Chakana savdo</option>
+                            <option value="wholesale">Optom savdo</option>
+                            <option value="manufacturing">Ishlab chiqarish</option>
+                            <option value="agriculture">Qishloq xo'jaligi</option>
+                            <option value="construction">Qurilish</option>
+                            <option value="other">Boshqa</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="driverFields" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">
+                            Haydovchilik guvohnomasi raqami <span class="required">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="licenseNumber" 
+                               placeholder="AA 1234567" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            Guvohnoma amal qilish muddati <span class="required">*</span>
+                        </label>
+                        <input type="date" class="form-control" id="licenseExpiry" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            Transport turi <span class="required">*</span>
+                        </label>
+                        <div class="vehicle-grid">
+                            <div class="vehicle-option" onclick="selectVehicle('tent')">
+                                <div class="vehicle-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="vehicle-name">Tent</div>
+                            </div>
+                            <div class="vehicle-option" onclick="selectVehicle('refrigerator')">
+                                <div class="vehicle-icon">
+                                    <i class="fas fa-snowflake"></i>
+                                </div>
+                                <div class="vehicle-name">Refrijerator</div>
+                            </div>
+                            <div class="vehicle-option" onclick="selectVehicle('flatbed')">
+                                <div class="vehicle-icon">
+                                    <i class="fas fa-truck-pickup"></i>
+                                </div>
+                                <div class="vehicle-name">Platforma</div>
+                            </div>
+                            <div class="vehicle-option" onclick="selectVehicle('container')">
+                                <div class="vehicle-icon">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="vehicle-name">Konteyner</div>
+                            </div>
+                            <div class="vehicle-option" onclick="selectVehicle('tanker')">
+                                <div class="vehicle-icon">
+                                    <i class="fas fa-gas-pump"></i>
+                                </div>
+                                <div class="vehicle-name">Sisterna</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="vehicleType">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Yuk sig'imi (kg) <span class="required">*</span>
+                            </label>
+                            <input type="number" class="form-control" id="capacity" 
+                                   placeholder="1000" min="100" step="50" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                Mashina rusumi
+                            </label>
+                            <input type="text" class="form-control" id="plateNumber" 
+                                   placeholder="01 A 123 AA">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-actions">
+                    <button class="btn btn-secondary" onclick="prevStep()">
+                        <i class="fas fa-arrow-left"></i> Orqaga
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        Keyingi <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 4: Confirmation -->
+            <div class="step-form" id="step4">
+                <h2 class="step-title">Ma'lumotlarni tasdiqlash</h2>
+                <p class="step-description">
+                    Kiritgan ma'lumotlaringizni tekshiring va tasdiqlang.
+                </p>
+                
+                <div class="form-group" style="background: var(--gray-50); padding: 20px; border-radius: 12px;">
+                    <div id="summaryContent">
+                        <!-- Summary will be filled by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="termsAgreement" required>
+                        Men <a href="#" style="color: var(--primary);">Foydalanish shartlari</a> va 
+                        <a href="#" style="color: var(--primary);">Maxfiylik siyosati</a>ga roziman
+                    </label>
+                </div>
+                
+                <div class="step-actions">
+                    <button class="btn btn-secondary" onclick="prevStep()">
+                        <i class="fas fa-arrow-left"></i> Orqaga
+                    </button>
+                    <button class="btn btn-primary" onclick="completeProfile()" id="completeBtn">
+                        <i class="fas fa-check"></i> Profilni yakunlash
+                    </button>
+                </div>
+            </div>
+            
+            <div class="skip-link" id="skipLink" style="display: none;">
+                <a href="#" onclick="skipProfile()">Hozircha o'tkazib yuborish</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let userRole = '';
+        let selectedVehicle = '';
+        let avatarFile = null;
+        
+        function updateProgress() {
+            const progress = (currentStep / 4) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            
+            // Update step indicators
+            document.querySelectorAll('.step').forEach(step => {
+                const stepNum = parseInt(step.dataset.step);
+                step.classList.remove('active', 'completed');
+                
+                if (stepNum === currentStep) {
+                    step.classList.add('active');
+                } else if (stepNum < currentStep) {
+                    step.classList.add('completed');
+                }
+            });
+        }
+        
+        function showStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('.step-form').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Show current step
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+            
+            // Update current step
+            currentStep = stepNumber;
+            updateProgress();
+            
+            // Show/hide skip link
+            document.getElementById('skipLink').style.display = 
+                (currentStep === 1) ? 'block' : 'none';
+        }
+        
+        function nextStep() {
+            // Validate current step before proceeding
+            if (!validateStep(currentStep)) {
+                return;
+            }
+            
+            if (currentStep < 4) {
+                showStep(currentStep + 1);
+            }
+        }
+        
+        function prevStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+        
+        function validateStep(step) {
+            switch(step) {
+                case 1:
+                    const firstName = document.getElementById('firstName').value.trim();
+                    const lastName = document.getElementById('lastName').value.trim();
+                    
+                    if (!firstName || !lastName) {
+                        alert('Iltimos, ism va familiyangizni kiriting');
+                        return false;
+                    }
+                    return true;
+                    
+                case 2:
+                    const address = document.getElementById('address').value.trim();
+                    const city = document.getElementById('city').value;
+                    
+                    if (!address || !city) {
+                        alert('Iltimos, manzil va shaharni kiriting');
+                        return false;
+                    }
+                    return true;
+                    
+                case 3:
+                    if (userRole === 'driver') {
+                        const licenseNumber = document.getElementById('licenseNumber').value.trim();
+                        const licenseExpiry = document.getElementById('licenseExpiry').value;
+                        const vehicleType = document.getElementById('vehicleType').value;
+                        const capacity = document.getElementById('capacity').value;
+                        
+                        if (!licenseNumber || !licenseExpiry || !vehicleType || !capacity) {
+                            alert('Iltimos, barcha majburiy maydonlarni to\'ldiring');
+                            return false;
+                        }
+                        
+                        // Check license expiry
+                        const expiryDate = new Date(licenseExpiry);
+                        const today = new Date();
+                        if (expiryDate < today) {
+                            if (!confirm('Guvohnoma muddati o\'tgan. Davom etishni xohlaysizmi?')) {
+                                return false;
+                            }
+                        }
+                    }
+                    return true;
+                    
+                case 4:
+                    const terms = document.getElementById('termsAgreement').checked;
+                    if (!terms) {
+                        alert('Iltimos, foydalanish shartlariga rozilik bering');
+                        return false;
+                    }
+                    return true;
+                    
+                default:
+                    return true;
+            }
+        }
+        
+        function selectVehicle(vehicle) {
+            selectedVehicle = vehicle;
+            
+            // Remove active class from all
+            document.querySelectorAll('.vehicle-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            // Add active class to selected
+            event.currentTarget.classList.add('active');
+            document.getElementById('vehicleType').value = vehicle;
+        }
+        
+        function updateSummary() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const city = document.getElementById('city').value;
+            const address = document.getElementById('address').value;
+            
+            let summaryHTML = `
+                <h3 style="margin-bottom: 15px; color: var(--primary);">Profil ma'lumotlari</h3>
+                <div style="line-height: 1.8;">
+                    <div><strong>Ism:</strong> ${firstName} ${lastName}</div>
+                    <div><strong>Elektron pochta:</strong> ${email || 'Kiritilmagan'}</div>
+                    <div><strong>Manzil:</strong> ${city}, ${address}</div>
+            `;
+            
+            if (userRole === 'driver') {
+                const licenseNumber = document.getElementById('licenseNumber').value;
+                const vehicleType = document.getElementById('vehicleType').value;
+                const capacity = document.getElementById('capacity').value;
+                
+                summaryHTML += `
+                    <div><strong>Guvohnoma raqami:</strong> ${licenseNumber}</div>
+                    <div><strong>Transport turi:</strong> ${vehicleType}</div>
+                    <div><strong>Sig'im:</strong> ${capacity} kg</div>
+                `;
+            } else {
+                const companyName = document.getElementById('companyName').value;
+                const businessType = document.getElementById('businessType').value;
+                
+                summaryHTML += `
+                    <div><strong>Kompaniya:</strong> ${companyName || 'Kiritilmagan'}</div>
+                    <div><strong>Faoliyat turi:</strong> ${businessType || 'Kiritilmagan'}</div>
+                `;
+            }
+            
+            summaryHTML += '</div>';
+            document.getElementById('summaryContent').innerHTML = summaryHTML;
+        }
+        
+        function completeProfile() {
+            if (!validateStep(4)) return;
+            
+            // Show loading
+            const btn = document.getElementById('completeBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saqlanmoqda...';
+            btn.disabled = true;
+            
+            // Collect all data
+            const profileData = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                birthDate: document.getElementById('birthDate').value,
+                email: document.getElementById('email').value.trim(),
+                address: document.getElementById('address').value.trim(),
+                city: document.getElementById('city').value,
+                district: document.getElementById('district').value,
+                phone: localStorage.getItem('userPhone'),
+                role: userRole,
+                createdAt: new Date().toISOString()
+            };
+            
+            if (userRole === 'driver') {
+                profileData.licenseNumber = document.getElementById('licenseNumber').value.trim();
+                profileData.licenseExpiry = document.getElementById('licenseExpiry').value;
+                profileData.vehicleType = document.getElementById('vehicleType').value;
+                profileData.capacity = document.getElementById('capacity').value;
+                profileData.plateNumber = document.getElementById('plateNumber').value.trim();
+            } else {
+                profileData.companyName = document.getElementById('companyName').value.trim();
+                profileData.businessType = document.getElementById('businessType').value;
+            }
+            
+            // Save to localStorage (in real app, send to API)
+            localStorage.setItem('userProfile', JSON.stringify(profileData));
+            localStorage.setItem('profileCompleted', 'true');
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Success - redirect to dashboard
+                alert('Profil muvaffaqiyatli saqlandi!');
+                window.location.href = 'dashboard.html';
+            }, 1500);
+        }
+        
+        function skipProfile() {
+            if (confirm('Profilni to\'ldirmasdan davom etmoqchimisiz? Keyinchalik sozlamalardan to\'ldirishingiz mumkin.')) {
+                localStorage.setItem('profileCompleted', 'false');
+                window.location.href = 'dashboard.html';
+            }
+        }
+        
+        // Avatar upload
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                    alert('Rasm hajmi 5MB dan oshmasligi kerak');
+                    return;
+                }
+                
+                avatarFile = file;
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    document.getElementById('avatarPlaceholder').style.display = 'none';
+                    document.getElementById('avatarImage').src = e.target.result;
+                    document.getElementById('avatarImage').style.display = 'block';
+                    
+                    // Save to localStorage (in real app, upload to server)
+                    localStorage.setItem('userAvatar', e.target.result);
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            userRole = localStorage.getItem('userRole');
+            const isProfileCompleted = localStorage.getItem('profileCompleted');
+            
+            if (!userRole) {
+                window.location.href = 'welcome.html';
+                return;
+            }
+            
+            if (isProfileCompleted === 'true') {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+            
+            // Show/hide role-specific fields
+            if (userRole === 'driver') {
+                document.getElementById('driverFields').style.display = 'block';
+                document.getElementById('senderFields').style.display = 'none';
+                document.getElementById('step3Description').textContent = 
+                    'Yuk tashish uchun transport ma\'lumotlaringizni kiriting.';
+            } else {
+                document.getElementById('driverFields').style.display = 'none';
+                document.getElementById('senderFields').style.display = 'block';
+                document.getElementById('step3Description').textContent = 
+                    'Faoliyatingiz haqida ma\'lumot kiriting.';
+            }
+            
+            // Pre-fill data if exists
+            const savedProfile = localStorage.getItem('userProfile');
+            if (savedProfile) {
+                const profile = JSON.parse(savedProfile);
+                
+                document.getElementById('firstName').value = profile.firstName || '';
+                document.getElementById('lastName').value = profile.lastName || '';
+                document.getElementById('birthDate').value = profile.birthDate || '';
+                document.getElementById('email').value = profile.email || '';
+                document.getElementById('address').value = profile.address || '';
+                document.getElementById('city').value = profile.city || '';
+                document.getElementById('district').value = profile.district || '';
+                
+                if (userRole === 'driver') {
+                    document.getElementById('licenseNumber').value = profile.licenseNumber || '';
+                    document.getElementById('licenseExpiry').value = profile.licenseExpiry || '';
+                    document.getElementById('vehicleType').value = profile.vehicleType || '';
+                    document.getElementById('capacity').value = profile.capacity || '';
+                    document.getElementById('plateNumber').value = profile.plateNumber || '';
+                    
+                    if (profile.vehicleType) {
+                        selectVehicle(profile.vehicleType);
+                    }
+                } else {
+                    document.getElementById('companyName').value = profile.companyName || '';
+                    document.getElementById('businessType').value = profile.businessType || '';
+                }
+                
+                // Load avatar
+                const savedAvatar = localStorage.getItem('userAvatar');
+                if (savedAvatar) {
+                    document.getElementById('avatarPlaceholder').style.display = 'none';
+                    document.getElementById('avatarImage').src = savedAvatar;
+                    document.getElementById('avatarImage').style.display = 'block';
+                }
+            }
+            
+            // Update summary when step 4 is shown
+            document.getElementById('step4').addEventListener('animationend', updateSummary);
+            
+            // Initialize progress
+            updateProgress();
+            
+            // Set initial placeholder based on phone number
+            const phone = localStorage.getItem('userPhone');
+            if (phone) {
+                const initials = phone.slice(-2); // Last 2 digits
+                document.getElementById('avatarPlaceholder').textContent = initials;
+            }
+        });
+    </script>
+</body>
+</html>
